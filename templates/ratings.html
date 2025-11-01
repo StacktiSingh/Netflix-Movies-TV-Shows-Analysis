@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+  <h2 class="text-center mb-4 fw-bold text-danger">🎯 Audience & Ratings Insights</h2>
+
+  <div class="row text-center mb-4">
+    <div class="col-md-3">
+      <div class="card bg-black text-light border-danger p-3">
+        <h6>Total Titles</h6>
+        <h2 class="text-danger">{{ total_titles }}</h2>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-black text-light border-danger p-3">
+        <h6>Unique Ratings</h6>
+        <h2 class="text-danger">{{ unique_ratings }}</h2>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-black text-light border-danger p-3">
+        <h6>Most Common Rating</h6>
+        <h2 class="text-danger">{{ top_rating }}</h2>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-black text-light border-danger p-3">
+        <h6>Titles in That Rating</h6>
+        <h2 class="text-danger">{{ top_rating_count }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart 1 -->
+  <div class="card bg-black border-danger p-3 mb-4">
+    <h5 class="text-center text-danger mb-3">Distribution of Titles by Rating</h5>
+    <img src="data:image/png;base64,{{ chart1 }}" class="img-fluid rounded shadow">
+  </div>
+
+  <!-- Chart 2 -->
+  <div class="card bg-black border-danger p-3">
+    <h5 class="text-center text-danger mb-3">Ratings by Content Type</h5>
+    <img src="data:image/png;base64,{{ chart2 }}" class="img-fluid rounded shadow">
+  </div>
+</div>
+
+{% endblock %}

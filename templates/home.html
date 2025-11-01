@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container-fluid py-4">
+
+  <h2 class="text-center mb-4 text-danger fw-bold">Netflix Overview</h2>
+
+  <!-- Overview Stats -->
+  <div class="row g-3 text-center">
+    <div class="col-md-3 col-6">
+      <div class="card bg-dark text-light border-0 shadow-sm rounded-4 py-3">
+        <h6 class="text-uppercase text-secondary">Total Titles</h6>
+        <h2 class="text-danger fw-bold">{{ total_titles }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+      <div class="card bg-dark text-light border-0 shadow-sm rounded-4 py-3">
+        <h6 class="text-uppercase text-secondary">Total Movies</h6>
+        <h2 class="text-danger fw-bold">{{ total_movies }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+      <div class="card bg-dark text-light border-0 shadow-sm rounded-4 py-3">
+        <h6 class="text-uppercase text-secondary">Total TV Shows</h6>
+        <h2 class="text-danger fw-bold">{{ total_shows }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+      <div class="card bg-dark text-light border-0 shadow-sm rounded-4 py-3">
+        <h6 class="text-uppercase text-secondary">Top Genre</h6>
+        <h2 class="text-danger fw-bold">{{ top_genre }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <hr class="border-danger opacity-50 my-4">
+
+  <!-- Chart -->
+  <div class="card bg-dark border-0 shadow-sm rounded-4 p-3 mx-auto" style="max-width: 700px;">
+    <h5 class="text-center text-danger mb-3 fw-semibold">Movies vs TV Shows</h5>
+    <img src="data:image/png;base64,{{ chart }}"
+         class="img-fluid rounded-4 shadow-sm"
+         style="max-height: 400px; object-fit: contain;">
+  </div>
+
+</div>
+
+{% endblock %}

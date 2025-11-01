@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-center mb-4 text-danger fw-bold">📈 Netflix Trends Over the Years</h2>
+
+<div class="row mb-4">
+  <div class="col-md-6 mb-4">
+    <div class="card bg-black text-light border-danger shadow p-3">
+      <h5 class="text-center text-danger mb-3">Netflix Content Growth Over Time</h5>
+      <img src="data:image/png;base64,{{ chart1 }}" class="img-fluid rounded shadow">
+    </div>
+  </div>
+
+  <div class="col-md-6 mb-4">
+    <div class="card bg-black text-light border-danger shadow p-3">
+      <h5 class="text-center text-danger mb-3">Top 5 Genres Added Over Time</h5>
+      <img src="data:image/png;base64,{{ chart2 }}" class="img-fluid rounded shadow">
+    </div>
+  </div>
+</div>
+
+<div class="text-center mt-3">
+  <a href="/" class="btn btn-danger px-4">← Back to Home</a>
+</div>
+
+{% endblock %}
+

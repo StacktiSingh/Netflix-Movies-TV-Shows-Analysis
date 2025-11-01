@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4 fw-bold">🌍 Country-wise Netflix Titles</h2>
+
+  <div class="text-center">
+    <img src="data:image/png;base64,{{ chart3 }}" alt="Country Chart" class="img-fluid rounded shadow-lg mb-4" />
+  </div>
+
+  <h4 class="mt-4 text-center fw-semibold">Top 20 Countries by Netflix Titles</h4>
+  <div class="table-responsive mt-3">
+    <table class="table table-striped table-hover text-center align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Rank</th>
+          <th>Country</th>
+          <th>Number of Titles</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in table_data %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ row[0] }}</td>
+          <td>{{ row[1] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
